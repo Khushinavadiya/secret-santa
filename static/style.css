@@ -1,0 +1,385 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@400;500;600&display=swap');
+
+:root {
+    --green: #173d30;
+    --red: #8c2938;
+    --cream: #fff4df;
+    --gold: #c8a96c;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: radial-gradient(
+        ellipse at top, #315e49, #102d23
+    );
+    color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+}
+
+.container {
+    width: 92%;
+    max-width: 650px;
+    margin: auto;
+    padding: 35px 0;
+    position: relative;
+    z-index: 1;
+}
+
+header {
+    text-align: center;
+    padding: 30px 0;
+}
+
+.eyebrow {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--gold);
+}
+
+.decoration {
+    font-size: 38px;
+    margin-top: 20px;
+}
+
+h1, h2 {
+    font-family: 'Playfair Display', Georgia, serif;
+}
+
+h1 {
+    font-size: clamp(45px, 10vw, 80px);
+    margin: 10px 0;
+}
+
+header h2 {
+    color: var(--gold);
+    font-size: 23px;
+    margin-top: 0;
+}
+
+header p {
+    font-size: 14px;
+    opacity: .85;
+}
+
+.countdown {
+    padding: 20px;
+    border: 1px solid var(--gold);
+    border-radius: 12px;
+    text-align: center;
+}
+
+.countdown span {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--gold);
+}
+
+.countdown h2 {
+    font-size: clamp(20px, 5vw, 32px);
+    margin: 12px 0;
+}
+
+.paper {
+    background: var(--cream);
+    color: var(--green);
+    border: 4px double var(--gold);
+    border-radius: 12px;
+    padding: 28px;
+    margin: 22px 0;
+    box-shadow: 0 10px 30px #0002;
+}
+
+.paper h2 {
+    color: var(--red);
+    margin-top: 8px;
+}
+
+.paper p {
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.tag {
+    color: var(--red);
+    letter-spacing: 3px;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin: 16px 0 8px;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #cdbda2;
+    border-radius: 8px;
+    background: #fffcf5;
+    color: var(--green);
+    font: inherit;
+}
+
+textarea {
+    min-height: 125px;
+    resize: vertical;
+}
+
+button {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    margin-top: 15px;
+    background: var(--red);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .2s;
+}
+
+button:hover {
+    filter: brightness(1.12);
+    transform: translateY(-2px);
+}
+
+.secondary {
+    color: var(--green);
+    background: transparent;
+    border: 1px solid var(--green);
+}
+
+.logout {
+    background: transparent;
+    border: 1px solid var(--gold);
+}
+
+.friend-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.friend-option {
+    cursor: pointer;
+    margin: 0;
+    position: relative;
+}
+
+.friend-option input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+}
+
+.friend-card {
+    padding: 22px 10px;
+    border: 1px solid var(--gold);
+    border-radius: 10px;
+    text-align: center;
+    transition: .2s;
+}
+
+.friend-card:hover {
+    background: #f1e2c6;
+}
+
+.friend-option input:checked + .friend-card {
+    background: var(--green);
+    color: var(--cream);
+    border-color: var(--green);
+}
+
+.friend-option input:focus-visible + .friend-card {
+    outline: 3px solid var(--red);
+}
+
+.avatar {
+    display: block;
+    font-size: 35px;
+    margin-bottom: 10px;
+}
+
+.welcome {
+    text-align: center;
+    padding: 12px;
+}
+
+.center {
+    text-align: center;
+}
+
+.gift-icon {
+    font-size: 80px;
+    padding: 15px;
+    animation: float 2.5s ease-in-out infinite;
+}
+
+.gift-reveal {
+    text-align: center;
+    background: #f1e2c6;
+    border: 2px dashed var(--gold);
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.target-name {
+    font-size: clamp(35px, 8vw, 55px);
+    color: var(--red);
+}
+
+.assigned-person {
+    background: var(--green);
+    color: var(--cream);
+    padding: 18px;
+    text-align: center;
+    border-radius: 8px;
+    font-size: 23px;
+    font-weight: 600;
+}
+
+.mission {
+    background: #f1e2c6;
+    border: 1px dashed var(--red);
+    padding: 25px;
+    border-radius: 8px;
+    font-family: 'Playfair Display', Georgia, serif;
+    color: var(--red);
+    font-size: 24px;
+    line-height: 1.5;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.success {
+    padding: 15px;
+    background: #dce8d7;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.locked {
+    padding: 15px;
+    background: #f1e2c6;
+    border-radius: 8px;
+    font-size: 14px;
+    text-align: center;
+    margin: 15px 0;
+}
+
+.notification {
+    background: var(--cream);
+    color: var(--red);
+    text-align: center;
+    padding: 14px;
+    margin: 20px 0;
+    border-radius: 8px;
+}
+
+.empty {
+    text-align: center;
+    padding: 20px;
+}
+
+.empty span {
+    font-size: 48px;
+}
+
+.refresh {
+    display: block;
+    padding: 13px;
+    text-align: center;
+    border: 1px solid var(--red);
+    border-radius: 8px;
+    color: var(--red);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+ol {
+    padding-left: 20px;
+}
+
+li {
+    line-height: 1.6;
+    margin-bottom: 12px;
+    font-size: 14px;
+}
+
+footer {
+    color: var(--gold);
+    font-size: 12px;
+    text-align: center;
+    line-height: 2;
+    padding: 20px;
+}
+
+.snow {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.snowflake {
+    position: absolute;
+    top: -30px;
+    color: white;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    from {
+        transform: translateY(-30px);
+    }
+
+    to {
+        transform: translateY(110vh);
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-9px);
+    }
+}
+
+@media (max-width: 480px) {
+    .paper {
+        padding: 20px;
+    }
+
+    .container {
+        padding-top: 10px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .snow {
+        display: none;
+    }
+
+    .gift-icon {
+        animation: none;
+    }
+
+    button {
+        transition: none;
+    }
+}

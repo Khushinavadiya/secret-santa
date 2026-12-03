@@ -1,0 +1,534 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>Christmas Chaos Club</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div id="snow" class="snow"></div>
+
+<main class="container">
+
+    <header>
+
+        <div class="eyebrow">
+            THE PRIVATE CHRISTMAS CLUB · 2026
+        </div>
+
+        <div class="decoration">✦ 🎄 ✦</div>
+
+        <h1>Secret Santa</h1>
+
+        <h2>The Christmas Chaos Challenge</h2>
+
+        <p>
+            Four friends. Four secret missions.
+            Absolutely no dignity.
+        </p>
+
+    </header>
+
+    <div class="countdown">
+
+        <span>COUNTDOWN TO CHRISTMAS</span>
+
+        <h2 id="countdown">Loading...</h2>
+
+        <small>Complete your mission by December 24</small>
+
+    </div>
+
+    {% for message in get_flashed_messages() %}
+
+        <div class="notification">
+            {{ message }}
+        </div>
+
+    {% endfor %}
+
+
+    {% if not user %}
+
+    <!-- LOGIN SECTION -->
+
+    <section class="paper">
+
+        <div class="tag">MEMBERS ONLY</div>
+
+        <h2>Welcome to the club 🎅</h2>
+
+        <p>Choose your name to enter.</p>
+
+        <form action="/login" method="POST">
+
+            <input type="hidden"
+                   name="csrf"
+                   value="{{ session.csrf }}">
+
+            <div class="friend-grid">
+
+                {% for friend in friends %}
+
+                <label class="friend-option">
+
+                    <input type="radio"
+                           name="name"
+                           value="{{ friend }}"
+                           required>
+
+                    <div class="friend-card">
+
+                        <span class="avatar">
+
+                            {% if friend == "Khushi" %}
+                                🎀
+                            {% elif friend == "Jacob" %}
+                                ⛄
+                            {% elif friend == "Hiya" %}
+                                🎄
+                            {% else %}
+                                🦌
+                            {% endif %}
+
+                        </span>
+
+                        <strong>{{ friend }}</strong>
+
+                    </div>
+
+                </label>
+
+                {% endfor %}
+
+            </div>
+
+            <label>Your private access code</label>
+
+            <input type="password"
+                   name="code"
+                   placeholder="Enter your secret code"
+                   required>
+
+            <button type="submit">
+                Enter the Christmas Club
+            </button>
+
+        </form>
+
+    </section>
+
+    {% else %}
+
+    <!-- DASHBOARD -->
+
+    <div class="welcome">
+
+        <h2>Hey, {{ user }}! 🎄</h2>
+
+        <p>Let the Christmas chaos begin.</p>
+
+    </div>
+
+
+    <!-- DRAW NAMES -->
+
+    <section class="paper center">
+
+        <div class="tag">STEP 01</div>
+
+        <h2>Draw your secret person</h2>
+
+        {% if target %}
+
+            <div class="gift-reveal">
+
+                <div class="gift-icon">🎁</div>
+
+                <p>You are the Secret Santa of</p>
+
+                <h1 class="target-name">
+                    {{ target }}
+                </h1>
+
+                <small>
+                    🔒 Your assignment is locked.
+                </small>
+
+            </div>
+
+            <p>Keep their name a secret until Christmas!</p>
+
+        {% elif closed %}
+
+            <p>The name draw has closed.</p>
+
+        {% else %}
+
+            <div class="gift-icon">🎁</div>
+
+            <p>
+                Your mystery person is waiting.
+                Click below to find out who it is!
+            </p>
+
+            <form action="/draw" method="POST">
+
+                <input type="hidden"
+                       name="csrf"
+                       value="{{ session.csrf }}">
+
+                <button type="submit">
+                    ✨ Draw my secret person
+                </button>
+
+            </form>
+
+        {% endif %}
+
+    </section>
+
+
+    <!-- SEND CHALLENGE -->
+
+    <section class="paper">
+
+        <div class="tag">STEP 02</div>
+
+        <h2>💌 Send a secret challenge</h2>
+
+        {% if sent %}
+
+            <div class="success">
+                ✓ Challenge successfully delivered!
+            </div>
+
+            <p>
+                Your challenge for
+                <strong>{{ sent.recipient }}</strong>:
+            </p>
+
+            <div class="mission">
+                {{ sent.challenge }}
+            </div>
+
+            <p>Your identity will remain hidden.</p>
+
+        {% elif closed %}
+
+            <p>Challenge submissions are closed.</p>
+
+        {% elif not target %}
+
+            <div class="locked">
+                🔒 Draw your secret person first.
+            </div>
+
+        {% else %}
+
+            <p>You are sending a challenge to:</p>
+
+            <div class="assigned-person">
+                {{ target }}
+            </div>
+
+            <form action="/send" method="POST">
+
+                <input type="hidden"
+                       name="csrf"
+                       value="{{ session.csrf }}">
+
+                <label>Write their secret mission</label>
+
+                <textarea name="challenge"
+                          id="challenge"
+                          maxlength="500"
+                          placeholder="Make it funny..."
+                          required></textarea>
+
+                <button type="button"
+                        class="secondary"
+                        onclick="generateChallenge()">
+
+                    ✨ Give me a challenge idea
+
+                </button>
+
+                <button type="submit"
+                        onclick="return confirm('Send this challenge? You cannot change it afterwards.')">
+
+                    Send anonymously
+
+                </button>
+
+            </form>
+
+        {% endif %}
+
+    </section>
+
+
+    <!-- PRIVATE INBOX -->
+
+    <section class="paper">
+
+        <div class="tag">STEP 03</div>
+
+        <h2>📬 Your secret inbox</h2>
+
+        {% if received %}
+
+            <div class="success">
+                Special delivery from your Secret Santa!
+            </div>
+
+            <p>YOUR SECRET MISSION:</p>
+
+            <div class="mission">
+                {{ received.challenge }}
+            </div>
+
+            <p>
+                From: Your mysterious Secret Santa 🎅
+            </p>
+
+            <p>
+                Complete this challenge and post the
+                result in our group chat by December 24.
+            </p>
+
+            {% if received.completed %}
+
+                <div class="success">
+                    ✓ Mission accomplished!
+                </div>
+
+            {% elif not closed %}
+
+                <form action="/complete" method="POST">
+
+                    <input type="hidden"
+                           name="csrf"
+                           value="{{ session.csrf }}">
+
+                    <button type="submit">
+                        Mark as completed
+                    </button>
+
+                </form>
+
+            {% endif %}
+
+        {% else %}
+
+            <div class="empty">
+
+                <span>📭</span>
+
+                <h3>No secret mission yet.</h3>
+
+                <p>
+                    Your Santa is probably procrastinating.
+                </p>
+
+            </div>
+
+            <a href="/" class="refresh">
+                ↻ Refresh my inbox
+            </a>
+
+        {% endif %}
+
+    </section>
+
+
+    <!-- GUESS AND REVEAL -->
+
+    <section class="paper">
+
+        <div class="tag">STEP 04</div>
+
+        <h2>🕵️ Guess your Secret Santa</h2>
+
+        {% if reveal %}
+
+            {% if santa %}
+
+                <div class="gift-reveal center">
+
+                    <div class="gift-icon">🎉</div>
+
+                    <p>Your Secret Santa was...</p>
+
+                    <h1 class="target-name">
+                        {{ santa }}
+                    </h1>
+
+                    {% if received.guess == santa %}
+
+                        <p>You guessed correctly!</p>
+
+                    {% elif received.guess %}
+
+                        <p>Nice try, detective!</p>
+
+                    {% endif %}
+
+                </div>
+
+            {% else %}
+
+                <p>No challenge was assigned to you.</p>
+
+            {% endif %}
+
+        {% elif received and received.completed %}
+
+            <p>Who do you think assigned your challenge?</p>
+
+            <form action="/guess" method="POST">
+
+                <input type="hidden"
+                       name="csrf"
+                       value="{{ session.csrf }}">
+
+                <select name="guess" required>
+
+                    <option value="">
+                        Choose your suspect
+                    </option>
+
+                    {% for friend in friends %}
+
+                        {% if friend != user %}
+
+                            <option
+                                {% if received.guess == friend %}
+                                    selected
+                                {% endif %}
+                            >
+
+                                {{ friend }}
+
+                            </option>
+
+                        {% endif %}
+
+                    {% endfor %}
+
+                </select>
+
+                <button type="submit">
+                    Save my guess
+                </button>
+
+            </form>
+
+            {% if received.guess %}
+
+                <p>
+                    Your current guess:
+                    <strong>{{ received.guess }}</strong>
+                </p>
+
+            {% endif %}
+
+            <div class="locked">
+                🔒 Reveal unlocks on Christmas Day.
+            </div>
+
+        {% else %}
+
+            <div class="locked">
+                🔒 Complete your mission to unlock guessing.
+            </div>
+
+        {% endif %}
+
+    </section>
+
+
+    <!-- LOGOUT -->
+
+    <form action="/logout" method="POST">
+
+        <input type="hidden"
+               name="csrf"
+               value="{{ session.csrf }}">
+
+        <button class="logout" type="submit">
+            Log out
+        </button>
+
+    </form>
+
+    {% endif %}
+
+
+    <!-- GAME RULES -->
+
+    <section class="paper">
+
+        <div class="tag">THE OFFICIAL RULEBOOK</div>
+
+        <h2>📜 How to play</h2>
+
+        <ol>
+
+            <li>Log in using your private access code.</li>
+
+            <li>Draw your secret person.</li>
+
+            <li>Create a funny Christmas challenge for them.</li>
+
+            <li>Send your challenge anonymously.</li>
+
+            <li>Check your inbox for your own secret mission.</li>
+
+            <li>
+                Complete your challenge and post the result
+                in our group chat by December 24.
+            </li>
+
+            <li>Guess who assigned your challenge.</li>
+
+            <li>Return on December 25 for the big reveal!</li>
+
+        </ol>
+
+    </section>
+
+    <footer>
+
+        Made with love, chaos and questionable decisions.
+
+        <br>
+
+        Khushi · Jacob · Hiya · Pruthvish
+
+        <br>
+
+        Christmas 2026 ♡
+
+    </footer>
+
+</main>
+
+<script src="{{ url_for('static', filename='script.js') }}">
+</script>
+
+</body>
+
+</html>
